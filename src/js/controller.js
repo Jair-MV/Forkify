@@ -1,5 +1,6 @@
 import * as model from "./model.js";
 import View from "./views/View.js";
+import bookmarksView from "./views/bookmarksView.js";
 import paginationView from "./views/paginationView.js";
 import recipeView from "./views/recipeView.js";
 import resultsView from "./views/resultsView.js";
@@ -66,6 +67,7 @@ async function controlRecipe(fromNavigation) {
 
     const id = getRecipeId();
     resultsView.markSelected(id);
+    bookmarksView.markSelected(id);
 
     if (!id) {
         recipeView.renderInitial();
@@ -94,10 +96,33 @@ function controlServings(change) {
     if (recipe) recipeView.updateServings(recipe);
 }
 
+function renderBookmarks() {
+    bookmarksView.renderBookmarks(model.state.bookmarks);
+    bookmarksView.markSelected(getRecipeId());
+}
+
+function controlBookmark() {
+    const recipe = model.state.recipe;
+    if (!recipe) return;
+
+    const persisted = recipe.bookmarked
+        ? model.removeBookmark(recipe.id)
+        : model.addBookmark(recipe);
+
+    recipeView.updateBookmark(recipe.bookmarked);
+    renderBookmarks();
+
+    if (persisted) recipeView.status.render();
+    else recipeView.status.renderError("El cambio se aplicó, pero no se pudo guardar en el navegador.");
+}
+
 function init() {
+    model.loadBookmarks();
+    renderBookmarks();
     searchView.addHandlerSearch(controlSearch);
     paginationView.addHandlerClick(controlPagination);
     recipeView.addHandlerUpdateServings(controlServings);
+    recipeView.addHandlerBookmark(controlBookmark);
     recipeView.addHandlerRender(controlRecipe);
     document.querySelector(".skip-link").addEventListener("click", (event) => {
         event.preventDefault();

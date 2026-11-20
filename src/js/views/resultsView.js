@@ -7,12 +7,7 @@ class ResultsView extends View {
     }
 
     markSelected(id) {
-        const hash = id ? `#${encodeURIComponent(id)}` : null;
-
-        for (const link of this._parentElement.querySelectorAll(".recipe-preview__link")) {
-            if (link.hash === hash) link.setAttribute("aria-current", "location");
-            else link.removeAttribute("aria-current");
-        }
+        previewView.markSelected(this._parentElement, id);
     }
 }
 

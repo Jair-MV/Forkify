@@ -12,6 +12,7 @@ detail.innerHTML = `
         <span class="recipe__servings-count" role="status"></span>
         <button class="recipe__servings-button" type="button" data-change="1" aria-label="Aumentar porciones">+</button>
     </div>
+    <button class="recipe__bookmark-button" type="button" aria-pressed="false">Guardar en favoritos</button>
     <h2 class="recipe__heading">Ingredientes</h2>
     <ul class="recipe__ingredients"></ul>
     <a class="recipe__directions" target="_blank" rel="noopener noreferrer" hidden>
@@ -60,6 +61,12 @@ class RecipeView extends View {
         });
     }
 
+    addHandlerBookmark(handler) {
+        this._parentElement.addEventListener("click", (event) => {
+            if (event.target.closest(".recipe__bookmark-button")) handler();
+        });
+    }
+
     renderInitial() {
         this.status.render();
         this.render(...this._initialContent.map((element) => element.cloneNode(true)));
@@ -89,6 +96,12 @@ class RecipeView extends View {
 
         this.status.render();
         this.render(content);
+        this.updateBookmark(recipe.bookmarked);
+    }
+
+    updateBookmark(bookmarked) {
+        this._parentElement.querySelector(".recipe__bookmark-button")
+            .setAttribute("aria-pressed", String(bookmarked));
     }
 
     updateServings(recipe) {

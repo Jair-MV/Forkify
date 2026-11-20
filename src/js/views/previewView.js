@@ -27,6 +27,15 @@ class PreviewView {
 
         return item;
     }
+
+    markSelected(list, id) {
+        const hash = id ? `#${encodeURIComponent(id)}` : null;
+
+        for (const link of list.querySelectorAll(".recipe-preview__link")) {
+            if (link.hash === hash) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+        }
+    }
 }
 
 export default new PreviewView();
