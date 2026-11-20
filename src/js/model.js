@@ -84,11 +84,13 @@ export function clearRecipe() {
 export async function loadRecipe(id, signal) {
     const { data } = await requestJSON(createRecipeUrl(id), { signal });
     signal?.throwIfAborted();
+    return setActiveRecipe(normalizeRecipe(data.recipe));
+}
 
-    state.recipe = normalizeRecipe(data.recipe);
-    const { servings, ingredients } = state.recipe;
-    servingBaseline = { servings, ingredients };
-    return state.recipe;
+export function setActiveRecipe(recipe) {
+    state.recipe = recipe;
+    servingBaseline = { servings: recipe.servings, ingredients: recipe.ingredients };
+    return recipe;
 }
 
 export function updateServings(servings) {
@@ -200,4 +202,13 @@ export function parseRecipeInput(input) {
         servings,
         ingredients,
     };
+}
+
+export async function uploadRecipe(payload) {
+    if (!API_KEY) {
+        throw new RecipeFormError("Configura FORKIFY_API_KEY en .env.local y reinicia Parcel antes de publicar.");
+    }
+
+    const { data } = await requestJSON(createRecipeUrl(), { body: payload });
+    return normalizeRecipe(data.recipe);
 }

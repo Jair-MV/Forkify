@@ -117,12 +117,35 @@ function controlBookmark() {
     else recipeView.status.renderError("El cambio se aplicó, pero no se pudo guardar en el navegador.");
 }
 
-function controlAddRecipe(input) {
+async function controlAddRecipe(input) {
+    let recipe;
     try {
-        model.parseRecipeInput(input);
+        const payload = model.parseRecipeInput(input);
+        addRecipeView.setPending(true);
+        recipe = await model.uploadRecipe(payload);
     } catch (error) {
-        addRecipeView.renderError(error.message);
+        const message = error instanceof model.RecipeFormError
+            ? error.message
+            : "No pudimos guardar la receta. Comprueba la conexión y la clave de la API e inténtalo de nuevo.";
+        addRecipeView.renderError(message);
+        return;
+    } finally {
+        addRecipeView.setPending(false);
     }
+
+    activeRecipe?.abort();
+    model.setActiveRecipe(recipe);
+    const persisted = model.addBookmark(recipe);
+
+    const hash = `#${encodeURIComponent(recipe.id)}`;
+    if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+    recipeView.renderRecipe(recipe);
+    resultsView.markSelected(recipe.id);
+    renderBookmarks();
+
+    addRecipeView.renderSuccess(persisted
+        ? "Receta creada y guardada en favoritos."
+        : "Receta creada, pero no se pudo guardar el favorito en este navegador.");
 }
 
 function init() {

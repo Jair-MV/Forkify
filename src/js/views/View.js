@@ -19,6 +19,10 @@ export default class View {
         this._renderStatus("error", message);
     }
 
+    renderMessage(message) {
+        this._renderStatus("message", message);
+    }
+
     _renderStatus(type, message) {
         const status = document.createElement("p");
         status.classList.add("view-status", `view-status--${type}`);
