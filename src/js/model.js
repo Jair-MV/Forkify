@@ -1,6 +1,8 @@
 import { API_KEY, API_URL, RES_PER_PAGE } from "./config.js";
 import { requestJSON } from "./helpers.js";
 
+const BOOKMARKS_STORAGE_KEY = "forkify.bookmarks";
+
 export const state = {
     recipe: null,
     search: {
@@ -103,4 +105,51 @@ export function updateServings(servings) {
 
     state.recipe = { ...state.recipe, servings, ingredients };
     return state.recipe;
+}
+
+export function loadBookmarks() {
+    try {
+        const stored = JSON.parse(localStorage.getItem(BOOKMARKS_STORAGE_KEY));
+        if (!Array.isArray(stored)) return state.bookmarks;
+
+        const bookmarks = new Map();
+        for (const recipe of stored) {
+            if (typeof recipe?.id !== "string" || !recipe.id ||
+                typeof recipe.title !== "string" || typeof recipe.publisher !== "string") continue;
+
+            bookmarks.set(recipe.id, createBookmarkPreview(recipe));
+        }
+        state.bookmarks = [...bookmarks.values()];
+    } catch {
+        // Storage may be unavailable or contain invalid JSON.
+    }
+
+    return state.bookmarks;
+}
+
+function createBookmarkPreview({ id, title, publisher, image, isUserRecipe }) {
+    return { id, title, publisher, image, isUserRecipe: Boolean(isUserRecipe) };
+}
+
+function persistBookmarks() {
+    try {
+        localStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(state.bookmarks));
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+export function addBookmark(recipe) {
+    if (!state.bookmarks.some((bookmark) => bookmark.id === recipe.id)) {
+        state.bookmarks.push(createBookmarkPreview(recipe));
+    }
+    if (state.recipe?.id === recipe.id) state.recipe.bookmarked = true;
+    return persistBookmarks();
+}
+
+export function removeBookmark(id) {
+    state.bookmarks = state.bookmarks.filter((bookmark) => bookmark.id !== id);
+    if (state.recipe?.id === id) state.recipe.bookmarked = false;
+    return persistBookmarks();
 }
