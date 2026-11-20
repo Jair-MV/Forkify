@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "parcel index.html",
+    "start": "parcel index.html --dist-dir .parcel-cache/dev",
     "build": "parcel build index.html",
     "test": "node --test"
   },
