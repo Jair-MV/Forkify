@@ -1,5 +1,5 @@
 import * as model from "./model.js";
-import "./views/addRecipeView.js";
+import addRecipeView from "./views/addRecipeView.js";
 import View from "./views/View.js";
 import bookmarksView from "./views/bookmarksView.js";
 import paginationView from "./views/paginationView.js";
@@ -117,6 +117,14 @@ function controlBookmark() {
     else recipeView.status.renderError("El cambio se aplicó, pero no se pudo guardar en el navegador.");
 }
 
+function controlAddRecipe(input) {
+    try {
+        model.parseRecipeInput(input);
+    } catch (error) {
+        addRecipeView.renderError(error.message);
+    }
+}
+
 function init() {
     model.loadBookmarks();
     renderBookmarks();
@@ -124,6 +132,7 @@ function init() {
     paginationView.addHandlerClick(controlPagination);
     recipeView.addHandlerUpdateServings(controlServings);
     recipeView.addHandlerBookmark(controlBookmark);
+    addRecipeView.addHandlerUpload(controlAddRecipe);
     recipeView.addHandlerRender(controlRecipe);
     document.querySelector(".skip-link").addEventListener("click", (event) => {
         event.preventDefault();

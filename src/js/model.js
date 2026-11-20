@@ -1,5 +1,5 @@
 import { API_KEY, API_URL, RES_PER_PAGE } from "./config.js";
-import { requestJSON } from "./helpers.js";
+import { requestJSON, safeHttpUrl } from "./helpers.js";
 
 const BOOKMARKS_STORAGE_KEY = "forkify.bookmarks";
 
@@ -152,4 +152,52 @@ export function removeBookmark(id) {
     state.bookmarks = state.bookmarks.filter((bookmark) => bookmark.id !== id);
     if (state.recipe?.id === id) state.recipe.bookmarked = false;
     return persistBookmarks();
+}
+
+export class RecipeFormError extends Error {}
+
+export function parseRecipeInput(input) {
+    const title = input.title?.trim();
+    const publisher = input.publisher?.trim();
+    if (!title || !publisher) throw new RecipeFormError("Escribe el título y el autor.");
+
+    const sourceUrl = safeHttpUrl(input.sourceUrl?.trim());
+    const imageUrl = safeHttpUrl(input.image?.trim());
+    if (!sourceUrl || !imageUrl) {
+        throw new RecipeFormError("Los enlaces a las instrucciones y a la imagen deben usar HTTP o HTTPS.");
+    }
+
+    const cookingTime = Number(input.cookingTime);
+    const servings = Number(input.servings);
+    if ([cookingTime, servings].some((value) => !Number.isSafeInteger(value) || value < 1)) {
+        throw new RecipeFormError("El tiempo y las porciones deben ser números enteros mayores que cero.");
+    }
+
+    const ingredients = [];
+    for (const [index, line] of (input.ingredients ?? "").split(/\r?\n/).entries()) {
+        if (!line.trim()) continue;
+
+        const parts = line.split(",").map((part) => part.trim());
+        const [amount, unit, description] = parts;
+        if (parts.length !== 3 || !description) {
+            throw new RecipeFormError(`En la línea ${index + 1}, usa el formato: cantidad, unidad, descripción.`);
+        }
+
+        const quantity = amount === "" ? null : Number(amount);
+        if (amount !== "" && (!/^(?:\d+\.?\d*|\.\d+)$/.test(amount) || !Number.isFinite(quantity))) {
+            throw new RecipeFormError(`La cantidad de la línea ${index + 1} debe ser un número o quedar vacía.`);
+        }
+        ingredients.push({ quantity, unit, description });
+    }
+    if (!ingredients.length) throw new RecipeFormError("Añade al menos un ingrediente.");
+
+    return {
+        title,
+        publisher,
+        source_url: sourceUrl,
+        image_url: imageUrl,
+        cooking_time: cookingTime,
+        servings,
+        ingredients,
+    };
 }
