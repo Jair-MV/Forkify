@@ -36,15 +36,18 @@
             </form>
         </header>
 
-        <main id="contenido" class="recipe-layout">
+        <main id="contenido" class="recipe-layout" tabindex="-1">
             <section class="search-results" aria-labelledby="results-heading">
                 <h2 id="results-heading" class="search-results__title">Resultados</h2>
                 <div class="search-results__status" role="status"></div>
                 <ul class="search-results__list"></ul>
             </section>
             <section class="recipe" aria-label="Detalle de la receta">
-                <h1 class="recipe__title">¿Qué vas a cocinar?</h1>
-                <p class="recipe__intro">Busca un plato o un ingrediente y selecciona una receta para ver cómo prepararla.</p>
+                <div class="recipe__status" role="status"></div>
+                <div class="recipe__content">
+                    <h1 class="recipe__title">¿Qué vas a cocinar?</h1>
+                    <p class="recipe__intro">Busca un plato o un ingrediente y selecciona una receta para ver cómo prepararla.</p>
+                </div>
             </section>
         </main>
     </body>

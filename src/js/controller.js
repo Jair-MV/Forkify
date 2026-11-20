@@ -1,10 +1,23 @@
 import * as model from "./model.js";
 import View from "./views/View.js";
+import recipeView from "./views/recipeView.js";
 import resultsView from "./views/resultsView.js";
 import searchView from "./views/searchView.js";
 
 const searchStatusView = new View(document.querySelector(".search-results__status"));
 let activeSearch;
+let activeRecipe;
+
+function getRecipeId() {
+    const hash = window.location.hash.slice(1);
+    if (!hash || hash === "contenido") return null;
+
+    try {
+        return decodeURIComponent(hash);
+    } catch {
+        return hash;
+    }
+}
 
 async function controlSearch(value) {
     const query = value?.trim();
@@ -30,13 +43,46 @@ async function controlSearch(value) {
 
         searchStatusView.render();
         resultsView.renderResults(model.getSearchResultsPage());
+        resultsView.markSelected(getRecipeId());
     } catch {
         if (!signal.aborted) searchStatusView.renderError("No pudimos buscar recetas. Inténtalo de nuevo.");
     }
 }
 
+async function controlRecipe(fromNavigation) {
+    activeRecipe?.abort();
+    model.clearRecipe();
+
+    const id = getRecipeId();
+    resultsView.markSelected(id);
+
+    if (!id) {
+        recipeView.renderInitial();
+        return;
+    }
+
+    const { signal } = (activeRecipe = new AbortController());
+    recipeView.render();
+    recipeView.status.renderLoading("Cargando receta…");
+    if (fromNavigation) recipeView.revealOnMobile();
+
+    try {
+        const recipe = await model.loadRecipe(id, signal);
+        if (!signal.aborted) recipeView.renderRecipe(recipe);
+    } catch {
+        if (!signal.aborted) {
+            recipeView.status.renderError("No pudimos abrir esta receta. Elige otra o recarga la página.");
+        }
+    }
+}
+
 function init() {
     searchView.addHandlerSearch(controlSearch);
+    recipeView.addHandlerRender(controlRecipe);
+    document.querySelector(".skip-link").addEventListener("click", (event) => {
+        event.preventDefault();
+        document.getElementById("contenido").focus();
+    });
 }
 
 init();

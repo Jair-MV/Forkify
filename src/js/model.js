@@ -59,3 +59,15 @@ export function getSearchResultsPage() {
     const start = (page - 1) * resultsPerPage;
     return results.slice(start, start + resultsPerPage);
 }
+
+export function clearRecipe() {
+    state.recipe = null;
+}
+
+export async function loadRecipe(id, signal) {
+    const { data } = await requestJSON(createRecipeUrl(id), { signal });
+    signal?.throwIfAborted();
+
+    state.recipe = normalizeRecipe(data.recipe);
+    return state.recipe;
+}
