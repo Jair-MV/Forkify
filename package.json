@@ -2,9 +2,11 @@
   "name": "forkify",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "start": "parcel index.html",
-    "build": "parcel build index.html"
+    "build": "parcel build index.html",
+    "test": "node --test"
   },
   "devDependencies": {
     "parcel": "^2.16.4"
