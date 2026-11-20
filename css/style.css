@@ -1,0 +1,125 @@
+body {
+    padding: 5vw max(2rem, calc((100% - 120rem) / 2));
+
+    line-height: 1.5;
+
+    background: linear-gradient(120deg, hsl(var(--clr-secondary)), hsl(var(--clr-coral)));
+
+    @media (width < 45rem) {
+        padding: 0;
+    }
+}
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 1rem;
+    z-index: 1;
+
+    padding: 0.8rem;
+
+    background: hsl(var(--clr-neutral-max));
+    transform: translateY(-110%);
+
+    &:focus {
+        transform: translateY(0);
+    }
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 8rem);
+
+    padding: 2.4rem 4rem;
+
+    background: hsl(var(--clr-panel));
+    border-radius: 1rem 1rem 0 0;
+
+    @media (width < 45rem) {
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 2rem;
+
+        border-radius: 0;
+    }
+}
+
+.search {
+    display: flex;
+
+    width: min(100%, 50rem);
+
+    background: hsl(var(--clr-neutral-max));
+    border-radius: 3rem;
+
+    & input {
+        flex: 1;
+
+        min-width: 0;
+        padding: 1rem 2rem;
+
+        background: transparent;
+        border: 0;
+        border-radius: inherit;
+    }
+
+    & button {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+
+        padding: 1rem 2rem;
+
+        color: hsl(var(--clr-neutral-max));
+
+        fill: currentColor;
+        background: hsl(var(--clr-primary));
+        border: 0;
+        border-radius: inherit;
+        cursor: pointer;
+    }
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+
+    min-height: 65vh;
+
+    background: hsl(var(--clr-neutral-max));
+    border-radius: 0 0 1rem 1rem;
+
+    @media (width < 45rem) {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+}
+
+.search-results,
+.recipe {
+    padding: clamp(2rem, 4vw, 5rem);
+}
+
+.search-results h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.recipe {
+    background: hsl(var(--clr-panel));
+    border-radius: 0 0 1rem 0;
+
+    & h1 {
+        margin-bottom: 1rem;
+
+        font-size: clamp(2.4rem, 3vw, 3.4rem);
+        font-weight: 700;
+        color: hsl(var(--clr-primary));
+    }
+
+    & p {
+        max-width: 45ch;
+    }
+}

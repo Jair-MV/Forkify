@@ -7,11 +7,13 @@
 */
 
 :root {
-    --clr-base: ;
+    --clr-base: 18 12% 28%;
 
-    --clr-primary: ;
+    --clr-primary: 11 56% 39%;
 
-    --clr-secondary: ;
+    --clr-secondary: 41 91% 76%;
+    --clr-coral: 12 80% 74%;
+    --clr-panel: 20 30% 96%;
 
     --clr-neutral-min: 0 0% 0%;
     --clr-neutral-max: 0 0% 100%;
@@ -22,7 +24,7 @@
 
     --fs-base: 1.6rem;
 
-    --ff-base: sans-serif;
+    --ff-base: system-ui, sans-serif;
     --ff-alt-alpha: ;
     --ff-alt-beta: ;
     --ff-icon: ;

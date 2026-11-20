@@ -23,16 +23,28 @@
     <body>
         <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-        <header>
+        <header class="header">
             <img src="./src/img/logo.png" alt="Forkify" width="145" />
+            <form class="search" role="search">
+                <input type="search" name="query" aria-label="Plato o ingrediente" placeholder="Plato o ingrediente" />
+                <button type="submit">
+                    <svg width="20" height="20" aria-hidden="true">
+                        <use href="./src/img/icons.svg#icon-search"></use>
+                    </svg>
+                    Buscar
+                </button>
+            </form>
         </header>
 
         <main id="contenido">
-            <svg width="24" height="24" aria-hidden="true">
-                <use href="./src/img/icons.svg#icon-search"></use>
-            </svg>
+            <section class="search-results" aria-labelledby="results-heading">
+                <h2 id="results-heading">Resultados</h2>
+                <ul class="results"></ul>
+            </section>
+            <section class="recipe" aria-label="Detalle de la receta">
+                <h1>¿Qué vas a cocinar?</h1>
+                <p>Busca un plato o un ingrediente y selecciona una receta para ver cómo prepararla.</p>
+            </section>
         </main>
-
-        <footer></footer>
     </body>
 </html>
