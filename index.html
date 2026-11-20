@@ -20,14 +20,14 @@
         <script type="module" src="./src/js/controller.js"></script>
     </head>
 
-    <body>
+    <body class="page">
         <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-        <header class="header">
+        <header class="site-header">
             <img src="./src/img/logo.png" alt="Forkify" width="145" />
             <form class="search" role="search">
-                <input type="search" name="query" aria-label="Plato o ingrediente" placeholder="Plato o ingrediente" />
-                <button type="submit">
+                <input class="search__input" type="search" name="query" aria-label="Plato o ingrediente" placeholder="Plato o ingrediente" />
+                <button class="search__button" type="submit">
                     <svg width="20" height="20" aria-hidden="true">
                         <use href="./src/img/icons.svg#icon-search"></use>
                     </svg>
@@ -36,14 +36,14 @@
             </form>
         </header>
 
-        <main id="contenido">
+        <main id="contenido" class="recipe-layout">
             <section class="search-results" aria-labelledby="results-heading">
-                <h2 id="results-heading">Resultados</h2>
-                <ul class="results"></ul>
+                <h2 id="results-heading" class="search-results__title">Resultados</h2>
+                <ul class="search-results__list"></ul>
             </section>
             <section class="recipe" aria-label="Detalle de la receta">
-                <h1>¿Qué vas a cocinar?</h1>
-                <p>Busca un plato o un ingrediente y selecciona una receta para ver cómo prepararla.</p>
+                <h1 class="recipe__title">¿Qué vas a cocinar?</h1>
+                <p class="recipe__intro">Busca un plato o un ingrediente y selecciona una receta para ver cómo prepararla.</p>
             </section>
         </main>
     </body>

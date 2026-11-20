@@ -1,4 +1,4 @@
-body {
+.page {
     padding: 5vw max(2rem, calc((100% - 120rem) / 2));
 
     line-height: 1.5;
@@ -26,7 +26,7 @@ body {
     }
 }
 
-.header {
+.site-header {
     display: flex;
     align-items: center;
     gap: clamp(2rem, 6vw, 8rem);
@@ -53,36 +53,36 @@ body {
 
     background: hsl(var(--clr-neutral-max));
     border-radius: 3rem;
-
-    & input {
-        flex: 1;
-
-        min-width: 0;
-        padding: 1rem 2rem;
-
-        background: transparent;
-        border: 0;
-        border-radius: inherit;
-    }
-
-    & button {
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-
-        padding: 1rem 2rem;
-
-        color: hsl(var(--clr-neutral-max));
-
-        fill: currentColor;
-        background: hsl(var(--clr-primary));
-        border: 0;
-        border-radius: inherit;
-        cursor: pointer;
-    }
 }
 
-main {
+.search__input {
+    flex: 1;
+
+    min-width: 0;
+    padding: 1rem 2rem;
+
+    background: transparent;
+    border: 0;
+    border-radius: inherit;
+}
+
+.search__button {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    padding: 1rem 2rem;
+
+    color: hsl(var(--clr-neutral-max));
+
+    fill: currentColor;
+    background: hsl(var(--clr-primary));
+    border: 0;
+    border-radius: inherit;
+    cursor: pointer;
+}
+
+.recipe-layout {
     display: grid;
     grid-template-columns: 1fr 2fr;
 
@@ -102,7 +102,7 @@ main {
     padding: clamp(2rem, 4vw, 5rem);
 }
 
-.search-results h2 {
+.search-results__title {
     font-size: 1.8rem;
     font-weight: 600;
 }
@@ -110,16 +110,16 @@ main {
 .recipe {
     background: hsl(var(--clr-panel));
     border-radius: 0 0 1rem 0;
+}
 
-    & h1 {
-        margin-bottom: 1rem;
+.recipe__title {
+    margin-bottom: 1rem;
 
-        font-size: clamp(2.4rem, 3vw, 3.4rem);
-        font-weight: 700;
-        color: hsl(var(--clr-primary));
-    }
+    font-size: clamp(2.4rem, 3vw, 3.4rem);
+    font-weight: 700;
+    color: hsl(var(--clr-primary));
+}
 
-    & p {
-        max-width: 45ch;
-    }
+.recipe__intro {
+    max-width: 45ch;
 }
