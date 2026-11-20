@@ -107,6 +107,52 @@
     font-weight: 600;
 }
 
+.search-results__list:not(:empty),
+.search-results__status:not(:empty) {
+    margin-top: 1.6rem;
+}
+
+.recipe-preview__link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    padding: 1rem;
+
+    border-radius: 0.6rem;
+
+    &:hover,
+    &[aria-current] {
+        background: hsl(var(--clr-panel));
+    }
+}
+
+.recipe-preview__image {
+    flex: none;
+
+    border-radius: 50%;
+    background: hsl(var(--clr-panel));
+    object-fit: cover;
+}
+
+.recipe-preview__body {
+    display: grid;
+    gap: 0.2rem;
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.recipe-preview__title {
+    font-weight: 600;
+    color: hsl(var(--clr-primary));
+}
+
+.recipe-preview__publisher {
+    font-size: 1.3rem;
+}
+
 .recipe {
     background: hsl(var(--clr-panel));
     border-radius: 0 0 1rem 0;

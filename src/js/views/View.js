@@ -3,8 +3,8 @@ export default class View {
         this._parentElement = parentElement;
     }
 
-    render(content) {
-        this._parentElement.replaceChildren(content);
+    render(...content) {
+        this._parentElement.replaceChildren(...content);
     }
 
     renderLoading(message = "Cargando…") {

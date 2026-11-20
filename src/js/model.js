@@ -53,3 +53,9 @@ export async function loadSearchResults(query, signal) {
     Object.assign(state.search, { query, page: 1, results });
     return results;
 }
+
+export function getSearchResultsPage() {
+    const { page, results, resultsPerPage } = state.search;
+    const start = (page - 1) * resultsPerPage;
+    return results.slice(start, start + resultsPerPage);
+}

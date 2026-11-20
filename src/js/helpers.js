@@ -1,5 +1,14 @@
 import { TIMEOUT_MS } from "./config.js";
 
+export function safeHttpUrl(value) {
+    try {
+        const url = new URL(value);
+        return ["http:", "https:"].includes(url.protocol) ? url.href : null;
+    } catch {
+        return null;
+    }
+}
+
 export async function requestJSON(url, {
     body,
     timeoutMs = TIMEOUT_MS,
