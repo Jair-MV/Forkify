@@ -49,6 +49,7 @@
 .search {
     display: flex;
 
+    min-width: 0;
     width: min(100%, 50rem);
 
     background: hsl(var(--clr-neutral-max));
