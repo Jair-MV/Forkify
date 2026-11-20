@@ -1,5 +1,6 @@
 import * as model from "./model.js";
 import View from "./views/View.js";
+import paginationView from "./views/paginationView.js";
 import recipeView from "./views/recipeView.js";
 import resultsView from "./views/resultsView.js";
 import searchView from "./views/searchView.js";
@@ -30,6 +31,7 @@ async function controlSearch(value) {
 
     const { signal } = (activeSearch = new AbortController());
     resultsView.renderResults([]);
+    paginationView.hide();
     searchStatusView.renderLoading("Buscando recetas…");
 
     try {
@@ -42,11 +44,20 @@ async function controlSearch(value) {
         }
 
         searchStatusView.render();
-        resultsView.renderResults(model.getSearchResultsPage());
-        resultsView.markSelected(getRecipeId());
+        renderSearchPage();
     } catch {
         if (!signal.aborted) searchStatusView.renderError("No pudimos buscar recetas. Inténtalo de nuevo.");
     }
+}
+
+function renderSearchPage() {
+    resultsView.renderResults(model.getSearchResultsPage());
+    resultsView.markSelected(getRecipeId());
+    paginationView.render(model.getSearchPagination());
+}
+
+function controlPagination(change) {
+    if (model.setSearchPage(model.state.search.page + change)) renderSearchPage();
 }
 
 async function controlRecipe(fromNavigation) {
@@ -78,6 +89,7 @@ async function controlRecipe(fromNavigation) {
 
 function init() {
     searchView.addHandlerSearch(controlSearch);
+    paginationView.addHandlerClick(controlPagination);
     recipeView.addHandlerRender(controlRecipe);
     document.querySelector(".skip-link").addEventListener("click", (event) => {
         event.preventDefault();

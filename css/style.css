@@ -112,6 +112,34 @@
     margin-top: 1.6rem;
 }
 
+.pagination:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+
+    margin-top: 1.6rem;
+
+    font-size: 1.4rem;
+}
+
+.pagination__button {
+    padding: 0.6rem 1rem;
+
+    font-weight: 600;
+    color: hsl(var(--clr-primary));
+
+    background: hsl(var(--clr-panel));
+    border: 1px solid currentColor;
+    border-radius: 0.6rem;
+    cursor: pointer;
+
+    &:disabled {
+        opacity: 0.55;
+        cursor: default;
+    }
+}
+
 .recipe-preview__link {
     display: flex;
     align-items: center;

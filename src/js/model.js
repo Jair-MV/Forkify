@@ -60,6 +60,19 @@ export function getSearchResultsPage() {
     return results.slice(start, start + resultsPerPage);
 }
 
+export function getSearchPagination() {
+    const { page, results, resultsPerPage } = state.search;
+    return { page, totalPages: Math.ceil(results.length / resultsPerPage) };
+}
+
+export function setSearchPage(page) {
+    const { totalPages } = getSearchPagination();
+    if (!Number.isInteger(page) || page < 1 || page > totalPages) return false;
+
+    state.search.page = page;
+    return true;
+}
+
 export function clearRecipe() {
     state.recipe = null;
 }
