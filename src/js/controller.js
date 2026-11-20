@@ -87,9 +87,17 @@ async function controlRecipe(fromNavigation) {
     }
 }
 
+function controlServings(change) {
+    if (!model.state.recipe) return;
+
+    const recipe = model.updateServings(model.state.recipe.servings + change);
+    if (recipe) recipeView.updateServings(recipe);
+}
+
 function init() {
     searchView.addHandlerSearch(controlSearch);
     paginationView.addHandlerClick(controlPagination);
+    recipeView.addHandlerUpdateServings(controlServings);
     recipeView.addHandlerRender(controlRecipe);
     document.querySelector(".skip-link").addEventListener("click", (event) => {
         event.preventDefault();

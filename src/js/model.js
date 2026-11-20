@@ -11,6 +11,7 @@ export const state = {
     },
     bookmarks: [],
 };
+let servingBaseline = null;
 
 export function normalizeRecipePreview(recipe) {
     return {
@@ -75,6 +76,7 @@ export function setSearchPage(page) {
 
 export function clearRecipe() {
     state.recipe = null;
+    servingBaseline = null;
 }
 
 export async function loadRecipe(id, signal) {
@@ -82,5 +84,23 @@ export async function loadRecipe(id, signal) {
     signal?.throwIfAborted();
 
     state.recipe = normalizeRecipe(data.recipe);
+    const { servings, ingredients } = state.recipe;
+    servingBaseline = { servings, ingredients };
+    return state.recipe;
+}
+
+export function updateServings(servings) {
+    if (!Number.isSafeInteger(servingBaseline?.servings) || servingBaseline.servings < 1) return null;
+    if (!Number.isSafeInteger(servings) || servings < 1) return null;
+
+    const scale = servings / servingBaseline.servings;
+    const ingredients = servingBaseline.ingredients.map((ingredient) => ({
+        ...ingredient,
+        quantity: Number.isFinite(ingredient.quantity)
+            ? ingredient.quantity * scale
+            : ingredient.quantity,
+    }));
+
+    state.recipe = { ...state.recipe, servings, ingredients };
     return state.recipe;
 }

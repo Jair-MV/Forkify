@@ -7,6 +7,11 @@ detail.innerHTML = `
     <h1 class="recipe__title"></h1>
     <p class="recipe__publisher"></p>
     <p class="recipe__meta"></p>
+    <div class="recipe__servings" role="group" aria-label="Ajustar porciones">
+        <button class="recipe__servings-button" type="button" data-change="-1" aria-label="Reducir porciones">−</button>
+        <span class="recipe__servings-count" role="status"></span>
+        <button class="recipe__servings-button" type="button" data-change="1" aria-label="Aumentar porciones">+</button>
+    </div>
     <h2 class="recipe__heading">Ingredientes</h2>
     <ul class="recipe__ingredients"></ul>
     <a class="recipe__directions" target="_blank" rel="noopener noreferrer" hidden>
@@ -15,6 +20,24 @@ detail.innerHTML = `
 `;
 
 const quantityFormat = new Intl.NumberFormat("es", { maximumFractionDigits: 3 });
+const commonDenominators = [2, 3, 4, 5, 6, 8, 10, 12, 16];
+
+function formatQuantity(quantity) {
+    if (!Number.isFinite(quantity)) return "";
+    if (quantity < 0) return quantityFormat.format(quantity);
+
+    const whole = Math.floor(quantity);
+    const fraction = quantity - whole;
+    for (const denominator of commonDenominators) {
+        const numerator = Math.round(fraction * denominator);
+        if (numerator > 0 && numerator < denominator &&
+            Math.abs(fraction - numerator / denominator) <= 0.001) {
+            return `${whole ? `${quantityFormat.format(whole)} ` : ""}${numerator}/${denominator}`;
+        }
+    }
+
+    return quantityFormat.format(quantity);
+}
 
 class RecipeView extends View {
     constructor(panel) {
@@ -28,6 +51,13 @@ class RecipeView extends View {
     addHandlerRender(handler) {
         window.addEventListener("hashchange", () => handler(true));
         handler(false);
+    }
+
+    addHandlerUpdateServings(handler) {
+        this._parentElement.addEventListener("click", (event) => {
+            const button = event.target.closest(".recipe__servings-button");
+            if (button) handler(Number(button.dataset.change));
+        });
     }
 
     renderInitial() {
@@ -54,20 +84,29 @@ class RecipeView extends View {
 
         content.querySelector(".recipe__title").textContent = recipe.title;
         content.querySelector(".recipe__publisher").textContent = `Por ${recipe.publisher}`;
-        content.querySelector(".recipe__meta").textContent =
-            `${recipe.cookingTime} min · ${recipe.servings} ${recipe.servings === 1 ? "porción" : "porciones"}`;
-
-        const ingredients = content.querySelector(".recipe__ingredients");
-        for (const { quantity, unit, description } of recipe.ingredients) {
-            const item = document.createElement("li");
-            item.className = "recipe__ingredient";
-            const amount = Number.isFinite(quantity) ? quantityFormat.format(quantity) : "";
-            item.textContent = [amount, unit, description].filter(Boolean).join(" ");
-            ingredients.append(item);
-        }
+        content.querySelector(".recipe__meta").textContent = `${recipe.cookingTime} min`;
+        this._renderServings(content, recipe);
 
         this.status.render();
         this.render(content);
+    }
+
+    updateServings(recipe) {
+        this._renderServings(this._parentElement, recipe);
+    }
+
+    _renderServings(container, { servings, ingredients }) {
+        container.querySelector(".recipe__servings-count").textContent =
+            `${servings} ${servings === 1 ? "porción" : "porciones"}`;
+        container.querySelector('[data-change="-1"]').disabled = servings <= 1;
+
+        const items = ingredients.map(({ quantity, unit, description }) => {
+            const item = document.createElement("li");
+            item.className = "recipe__ingredient";
+            item.textContent = [formatQuantity(quantity), unit, description].filter(Boolean).join(" ");
+            return item;
+        });
+        container.querySelector(".recipe__ingredients").replaceChildren(...items);
     }
 
     revealOnMobile() {
