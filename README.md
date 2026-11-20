@@ -22,3 +22,9 @@ Reinicia Parcel después de cambiarla. Git ignora `.env.local`, pero Parcel inco
 Ejecuta `npm run build` y sirve el resultado con `python3 -m http.server 8000 --directory dist`. Abre `http://localhost:8000`.
 
 En la pantalla inicial deben verse el logo, el icono de búsqueda y el mensaje «¿Qué vas a cocinar?». En escritorio los resultados y el detalle comparten una fila; en móvil, el detalle aparece debajo de los resultados.
+
+Para comprobar el flujo de recetas:
+
+1. Busca `pizza` y abre dos resultados distintos. Comprueba el título, los ingredientes, el enlace a las instrucciones y el cambio del `#id` en la URL.
+2. Usa Atrás y Adelante para volver a cada receta. Recarga la página o pega la URL en otra pestaña: el detalle debe abrirse sin repetir la búsqueda.
+3. Prueba una consulta vacía, una sin coincidencias y un ID inexistente. Debe aparecer un mensaje en cada caso, sin dejar la interfaz cargando.
