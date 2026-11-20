@@ -1,4 +1,5 @@
-import { RES_PER_PAGE } from "./config.js";
+import { API_KEY, API_URL, RES_PER_PAGE } from "./config.js";
+import { requestJSON } from "./helpers.js";
 
 export const state = {
     recipe: null,
@@ -34,4 +35,21 @@ export function normalizeRecipe(recipe) {
         })),
         bookmarked: state.bookmarks.some((bookmark) => bookmark.id === recipe.id),
     };
+}
+
+function createRecipeUrl(id = "") {
+    const url = new URL(API_URL + encodeURIComponent(id));
+    if (API_KEY) url.searchParams.set("key", API_KEY);
+    return url;
+}
+
+export async function loadSearchResults(query, signal) {
+    const url = createRecipeUrl();
+    url.searchParams.set("search", query);
+    const { data } = await requestJSON(url, { signal });
+    signal?.throwIfAborted();
+
+    const results = data.recipes.map(normalizeRecipePreview);
+    Object.assign(state.search, { query, page: 1, results });
+    return results;
 }

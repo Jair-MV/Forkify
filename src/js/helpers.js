@@ -1,7 +1,14 @@
 import { TIMEOUT_MS } from "./config.js";
 
-export async function requestJSON(url, { body, timeoutMs = TIMEOUT_MS } = {}) {
-    const signal = AbortSignal.timeout(timeoutMs);
+export async function requestJSON(url, {
+    body,
+    timeoutMs = TIMEOUT_MS,
+    signal: callerSignal,
+} = {}) {
+    const timeoutSignal = AbortSignal.timeout(timeoutMs);
+    const signal = callerSignal
+        ? AbortSignal.any([callerSignal, timeoutSignal])
+        : timeoutSignal;
     const options = { signal };
 
     if (body !== undefined) {
