@@ -34,13 +34,16 @@
                     Buscar
                 </button>
             </form>
-            <details class="bookmarks">
-                <summary class="bookmarks__toggle">Favoritos</summary>
-                <div class="bookmarks__panel">
-                    <p class="bookmarks__empty">Todavía no has guardado recetas.</p>
-                    <ul class="bookmarks__list" aria-label="Recetas favoritas"></ul>
-                </div>
-            </details>
+            <div class="site-header__actions">
+                <button class="site-header__add-recipe" type="button" aria-haspopup="dialog">Nueva receta</button>
+                <details class="bookmarks">
+                    <summary class="bookmarks__toggle">Favoritos</summary>
+                    <div class="bookmarks__panel">
+                        <p class="bookmarks__empty">Todavía no has guardado recetas.</p>
+                        <ul class="bookmarks__list" aria-label="Recetas favoritas"></ul>
+                    </div>
+                </details>
+            </div>
         </header>
 
         <main id="contenido" class="recipe-layout" tabindex="-1">
@@ -62,5 +65,50 @@
                 </div>
             </section>
         </main>
+
+        <dialog class="add-recipe" aria-labelledby="add-recipe-title">
+            <h2 class="add-recipe__title" id="add-recipe-title">Nueva receta</h2>
+            <div class="add-recipe__status" role="status" tabindex="-1"></div>
+
+            <form class="add-recipe__form" method="dialog">
+                <fieldset class="add-recipe__fields">
+                    <label class="add-recipe__field">
+                        Título
+                        <input class="add-recipe__input" name="title" required autofocus />
+                    </label>
+                    <label class="add-recipe__field">
+                        Autor
+                        <input class="add-recipe__input" name="publisher" required />
+                    </label>
+                    <label class="add-recipe__field add-recipe__field--wide">
+                        Enlace a las instrucciones
+                        <input class="add-recipe__input" name="sourceUrl" type="url" required />
+                    </label>
+                    <label class="add-recipe__field add-recipe__field--wide">
+                        Enlace a la imagen
+                        <input class="add-recipe__input" name="image" type="url" required />
+                    </label>
+                    <label class="add-recipe__field">
+                        Tiempo (minutos)
+                        <input class="add-recipe__input" name="cookingTime" type="number" min="1" step="1" required />
+                    </label>
+                    <label class="add-recipe__field">
+                        Porciones
+                        <input class="add-recipe__input" name="servings" type="number" min="1" step="1" required />
+                    </label>
+                    <label class="add-recipe__field add-recipe__field--wide">
+                        Ingredientes
+                        <textarea class="add-recipe__input" name="ingredients" rows="4" aria-describedby="ingredients-hint" required></textarea>
+                    </label>
+                    <p class="add-recipe__hint" id="ingredients-hint">
+                        Escribe un ingrediente por línea: cantidad, unidad, descripción. Por ejemplo:
+                        <code>0.5, taza, arroz</code> o <code>, , sal</code>. Usa punto para los decimales.
+                    </p>
+                    <button class="add-recipe__button add-recipe__button--submit" type="submit">Guardar receta</button>
+                </fieldset>
+            </form>
+
+            <button class="add-recipe__button add-recipe__button--close" type="button">Cerrar</button>
+        </dialog>
     </body>
 </html>

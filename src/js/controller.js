@@ -1,4 +1,5 @@
 import * as model from "./model.js";
+import "./views/addRecipeView.js";
 import View from "./views/View.js";
 import bookmarksView from "./views/bookmarksView.js";
 import paginationView from "./views/paginationView.js";
