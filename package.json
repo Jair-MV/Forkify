@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "parcel index.html --dist-dir .parcel-cache/dev",
-    "build": "parcel build index.html",
-    "test": "node --test"
+    "build": "parcel build index.html"
   },
   "devDependencies": {
     "parcel": "^2.16.4"
