@@ -28,3 +28,5 @@ Para comprobar el flujo de recetas:
 1. Busca `pizza` y abre dos resultados distintos. Comprueba el título, los ingredientes, el enlace a las instrucciones y el cambio del `#id` en la URL.
 2. Usa Atrás y Adelante para volver a cada receta. Recarga la página o pega la URL en otra pestaña: el detalle debe abrirse sin repetir la búsqueda.
 3. Prueba una consulta vacía, una sin coincidencias y un ID inexistente. Debe aparecer un mensaje en cada caso, sin dejar la interfaz cargando.
+4. Busca `pizza` y recorre los resultados desde la primera hasta la última página. Los botones se desactivan en los extremos y una búsqueda nueva vuelve a la página 1.
+5. Abre una receta y aumenta las porciones al doble: las cantidades deben duplicarse, salvo los ingredientes sin cantidad. Vuelve al valor inicial y baja hasta 1 para comprobar que no se puede reducir más.
