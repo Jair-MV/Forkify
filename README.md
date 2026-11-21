@@ -1,34 +1,66 @@
 # Forkify
 
-Reescritura de la aplicación de recetas del curso con JavaScript modular, MVC y Parcel.
+Buscador de recetas que reproduce la interfaz de Forkify, con JavaScript modular, CSS con BEM y Parcel. La aplicación está en inglés y se adapta a móvil y escritorio.
 
-## Desarrollo
+![Forkify en escritorio: resultados de búsqueda a la izquierda y detalle de una receta a la derecha](./forkify-screenshot.png)
 
-1. Instala las dependencias con `npm ci`.
-2. Ejecuta `npm start` y abre la dirección que indique Parcel.
+## Funcionalidades
+
+- Buscar recetas por plato o ingrediente y paginar los resultados sin volver a consultar la API.
+- Abrir recetas mediante su `#id` en la URL, también al recargar o compartir un enlace.
+- Ajustar las porciones y recalcular las cantidades de los ingredientes.
+- Guardar favoritos en `localStorage` para recuperarlos en el mismo navegador.
+- Crear recetas con el formulario **Add recipe** y añadirlas automáticamente a **Bookmarks**.
+
+## Ejecutar en local
+
+Con Node.js 22 o superior:
+
+```sh
+npm ci
+npm start
+```
+
+Abre la URL que imprime Parcel (normalmente `http://localhost:1234`).
 
 ### Clave de la API
 
-Para crear recetas, solicita una clave en la [API de Forkify](https://forkify-api.jonas.io/) y crea un archivo `.env.local` en la raíz:
+Las recetas públicas no requieren clave. Para crear recetas y volver a consultar las asociadas a tu clave, solicita una en la [API de Forkify](https://forkify-api.jonas.io/) y añade un archivo `.env.local` en la raíz:
 
 ```dotenv
 FORKIFY_API_KEY=tu_clave
 ```
 
-Reinicia Parcel después de cambiarla. Git ignora `.env.local`, pero Parcel incorpora la clave al JavaScript que usa el navegador cuando la aplicación la consume. No uses una clave que deba mantenerse secreta en una compilación pública.
+Reinicia Parcel después de cambiar el archivo. Git ignora `.env.local`, pero Parcel incluye la clave en el JavaScript del navegador. Si necesitas mantenerla privada en un despliegue, guárdala en un backend que haga las peticiones a Forkify.
 
-## Comprobar la compilación
+## Arquitectura MVC
 
-Ejecuta `npm run build` y sirve el resultado con `python3 -m http.server 8000 --directory dist`. Abre `http://localhost:8000`.
+| Módulo | Responsabilidad |
+| --- | --- |
+| [`model.js`](./src/js/model.js) | Mantiene el estado de la receta activa, la búsqueda y los favoritos. Consulta la API, normaliza sus respuestas y guarda los favoritos. |
+| [`controller.js`](./src/js/controller.js) | Registra los eventos de las vistas y coordina la navegación, las operaciones del modelo y el renderizado. |
+| [`views/`](./src/js/views/) | Actualiza el DOM y comunica las acciones del usuario al controlador. `View.js` comparte los estados de carga, vacío y error. |
+| [`config.js`](./src/js/config.js) y [`helpers.js`](./src/js/helpers.js) | Definen la configuración de la API y centralizan las peticiones JSON y sus tiempos de espera. |
 
-En la pantalla inicial deben verse el logo, el buscador y el mensaje que invita a buscar una receta. El diseño sigue el de Forkify original: resultados a la izquierda y detalle a la derecha en escritorio. En móvil se apilan.
+Al seleccionar un resultado, el `#id` cambia. `recipeView.js` escucha `hashchange` y llama al controlador. El controlador le pide al modelo que cargue la receta y, cuando recibe los datos, se los pasa a la vista para mostrarla.
 
-Para comprobar el flujo de recetas:
+![Diagrama MVC de referencia del curso: la carga de una receta pasa por el controlador, el modelo y la vista](./forkify-architecture-recipe-loading.png)
 
-1. Busca `pizza` y abre dos resultados distintos. Comprueba el título, los ingredientes, el enlace a las instrucciones y el cambio del `#id` en la URL.
-2. Usa Atrás y Adelante para volver a cada receta. Recarga la página o pega la URL en otra pestaña: el detalle debe abrirse sin repetir la búsqueda.
-3. Prueba una consulta vacía, una sin coincidencias y un ID inexistente. Debe aparecer un mensaje en cada caso, sin dejar la interfaz cargando.
-4. Busca `pizza` y recorre los resultados desde la primera hasta la última página. Solo aparecen botones para las páginas disponibles y una búsqueda nueva vuelve a la página 1.
-5. Abre una receta y aumenta las porciones al doble: las cantidades deben duplicarse, salvo los ingredientes sin cantidad. Vuelve al valor inicial y baja hasta 1 para comprobar que no se puede reducir más.
-6. Guarda dos recetas en **Bookmarks** y recarga. Abre una desde el menú, vuelve a pulsar **Bookmark recipe** para quitarla y recarga otra vez: solo debe quedar la otra. Los favoritos se guardan en el navegador, no en una cuenta.
-7. Con una clave configurada, abre **Add recipe**. Introduce `1, cup` como ingrediente y comprueba que el formulario indica el error sin borrar los datos. Corrígelo a `1, cup, rice` y pulsa **Upload**. Este paso publica la receta en la API: confirma que aparece en **Bookmarks** y que su URL vuelve a abrir el detalle con la misma clave configurada.
+### Flujo de la aplicación
+
+![Diagrama de flujo del curso: búsqueda, paginación, selección, porciones, favoritos y creación de recetas](./forkify-flowchart-part.png)
+
+## Pruebas y compilación
+
+```sh
+npm test
+npm run build
+```
+
+Las pruebas de [`test/`](./test/) usan `node:test` y cubren el estado inicial, la normalización de recetas, las peticiones GET y POST, los errores HTTP y la cancelación por tiempo de espera. No necesitan una clave ni hacen peticiones a la API real.
+
+Para revisar la compilación en el navegador, sirve `dist/` con `python3 -m http.server 8000 --directory dist` y abre `http://localhost:8000`. Busca `pizza`, cambia de página, abre una receta, ajusta sus porciones y guárdala. Al recargar, deben recuperarse tanto el detalle como el favorito. **Upload** sí publica en la API real si tienes una clave configurada.
+
+## Créditos
+
+Forkify, el diseño original y los diagramas de referencia son del curso *The Complete JavaScript Course* de [Jonas Schmedtmann](https://jonas.io/).
