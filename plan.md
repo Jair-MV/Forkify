@@ -2,13 +2,13 @@
 
 **Objetivo:** reconstruir Forkify con JavaScript modular, Parcel y el MVC del curso. El primer hito usable será buscar una receta, abrir su detalle y volver a abrirla desde su URL. Las casillas se marcarán al verificar cada paso.
 
-**Referencias:** el [diagrama de arquitectura](./forkify-architecture-recipe-loading.png) describe la comunicación entre módulos, el [diagrama de flujo](./forkify-flowchart-part.png) reúne los recorridos de usuario y la [captura](./forkify-screenshot.png) sirve como referencia visual.
+**Referencias:** el [diagrama de arquitectura](./docs/images/forkify-architecture-recipe-loading.png) describe la comunicación entre módulos, el [diagrama de flujo](./docs/images/forkify-flowchart-part.png) reúne los recorridos de usuario y la [captura](./docs/images/forkify-screenshot.png) sirve como referencia visual.
 
 ## 1. Preparar la base
 
 - [x] Partir de `@landing-base`. La skill copia `templates/` si el destino está vacío; si `plan.md` ya está en el repo, copiar los archivos de la plantilla sin sobrescribir el plan.
 - [x] Configurar Parcel como dependencia de desarrollo. Usar `index.html` como entrada, `npm start` para desarrollo y `npm run build` para generar `dist/`. Excluir `node_modules/`, `.parcel-cache/`, `dist/` y la configuración local del control de versiones.
-- [x] Conservar `css/base.css` y `css/style.css`. Sustituir `js/script.js` por `<script type="module" src="./src/js/controller.js"></script>`. Mantener logo, favicon y sprite SVG en `src/img/` y comprobar que Parcel resuelve sus rutas.
+- [x] Conservar `base.css` y `style.css` de la plantilla en `src/css/`. Sustituir `js/script.js` por `<script type="module" src="./src/js/controller.js"></script>`. Mantener logo, favicon y sprite SVG en `src/img/` y comprobar que Parcel resuelve sus rutas.
 - [x] Preparar la cabecera con el buscador, la lista de resultados y el panel de detalle con su mensaje inicial. Usar la captura como referencia para escritorio y definir un orden de lectura usable en móvil.
 - [x] **Comprobar:** la página abre con `npm start` y la compilación de producción carga los estilos, el módulo y las imágenes.
 

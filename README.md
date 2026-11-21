@@ -2,7 +2,7 @@
 
 A responsive recipe finder that recreates the original Forkify interface using JavaScript modules, BEM-style CSS, and Parcel.
 
-![Forkify on desktop, with search results on the left and recipe details on the right](./forkify-screenshot.png)
+![Forkify on desktop, with search results on the left and recipe details on the right](./docs/images/forkify-screenshot.png)
 
 ## Features
 
@@ -44,11 +44,11 @@ Restart Parcel after changing this file. Git ignores `.env.local`, but Parcel bu
 
 Selecting a result changes the `#id` in the URL. `recipeView.js` listens for `hashchange` and calls the controller, which asks the model to load the recipe. Once the data is available, the controller passes it back to the view for rendering.
 
-![Course MVC diagram showing how the controller, model, and view work together to load a recipe](./forkify-architecture-recipe-loading.png)
+![Course MVC diagram showing how the controller, model, and view work together to load a recipe](./docs/images/forkify-architecture-recipe-loading.png)
 
 ### Application flow
 
-![Course flowchart covering search, pagination, recipe selection, serving adjustments, bookmarks, and recipe creation](./forkify-flowchart-part.png)
+![Course flowchart covering search, pagination, recipe selection, serving adjustments, bookmarks, and recipe creation](./docs/images/forkify-flowchart-part.png)
 
 ## Testing and building
 
