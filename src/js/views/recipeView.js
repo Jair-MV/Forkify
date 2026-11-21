@@ -4,25 +4,41 @@ import { createIcon, iconMarkup, setIcon } from "./icons.js";
 
 const detail = document.createElement("template");
 detail.innerHTML = `
-    <img class="recipe__image" alt="" hidden />
-    <h1 class="recipe__title"></h1>
-    <p class="recipe__publisher"></p>
-    <p class="recipe__badge" hidden>${iconMarkup("user")} Receta propia</p>
-    <p class="recipe__meta">${iconMarkup("clock")} <span class="recipe__time"></span></p>
-    <div class="recipe__servings" role="group" aria-label="Ajustar porciones">
-        ${iconMarkup("users")}
-        <button class="recipe__servings-button" type="button" data-change="-1" aria-label="Reducir porciones">${iconMarkup("minus-circle")}</button>
-        <span class="recipe__servings-count" role="status"></span>
-        <button class="recipe__servings-button" type="button" data-change="1" aria-label="Aumentar porciones">${iconMarkup("plus-circle")}</button>
+    <figure class="recipe__hero">
+        <img class="recipe__image" alt="" hidden />
+        <h1 class="recipe__title"><span class="recipe__title-ribbon"></span></h1>
+    </figure>
+    <div class="recipe__details">
+        <p class="recipe__meta">${iconMarkup("clock")} <span class="recipe__time"></span> minutos</p>
+        <div class="recipe__servings" role="group" aria-label="Ajustar porciones">
+            <span class="recipe__servings-count" role="status"></span>
+            <div class="recipe__servings-controls">
+                <button class="recipe__servings-button" type="button" data-change="-1" aria-label="Reducir porciones">${iconMarkup("minus-circle")}</button>
+                <button class="recipe__servings-button" type="button" data-change="1" aria-label="Aumentar porciones">${iconMarkup("plus-circle")}</button>
+            </div>
+        </div>
+        <div class="recipe__actions">
+            <p class="recipe__badge" hidden>${iconMarkup("user")} <span class="visually-hidden">Receta propia</span></p>
+            <button class="recipe__bookmark-button" type="button" aria-label="Guardar en favoritos" aria-pressed="false">
+                ${iconMarkup("bookmark")}
+            </button>
+        </div>
     </div>
-    <button class="recipe__bookmark-button" type="button" aria-pressed="false">
-        ${iconMarkup("bookmark")} Guardar en favoritos
-    </button>
-    <h2 class="recipe__heading">Ingredientes</h2>
-    <ul class="recipe__ingredients"></ul>
-    <a class="recipe__directions" target="_blank" rel="noopener noreferrer" hidden>
-        Ver instrucciones (abre en otra pestaña) ${iconMarkup("arrow-right")}
-    </a>
+    <section class="recipe__ingredients">
+        <h2 class="recipe__heading">Ingredientes</h2>
+        <ul class="recipe__ingredient-list"></ul>
+    </section>
+    <section class="recipe__directions">
+        <h2 class="recipe__heading">Cómo prepararla</h2>
+        <p class="recipe__directions-text">
+            Esta receta fue creada por <strong class="recipe__publisher"></strong>.
+            Consulta las instrucciones en su sitio web.
+        </p>
+        <a class="recipe__source-link" target="_blank" rel="noopener noreferrer" hidden>
+            Instrucciones ${iconMarkup("arrow-right")}
+            <span class="visually-hidden">(abre en otra pestaña)</span>
+        </a>
+    </section>
 `;
 
 const quantityFormat = new Intl.NumberFormat("es", { maximumFractionDigits: 3 });
@@ -80,7 +96,7 @@ class RecipeView extends View {
     renderRecipe(recipe) {
         const content = detail.content.cloneNode(true);
         const image = content.querySelector(".recipe__image");
-        const source = content.querySelector(".recipe__directions");
+        const source = content.querySelector(".recipe__source-link");
         const imageUrl = safeHttpUrl(recipe.image);
         const sourceUrl = safeHttpUrl(recipe.sourceUrl);
 
@@ -94,10 +110,10 @@ class RecipeView extends View {
             source.hidden = false;
         }
 
-        content.querySelector(".recipe__title").textContent = recipe.title;
-        content.querySelector(".recipe__publisher").textContent = `Por ${recipe.publisher}`;
+        content.querySelector(".recipe__title-ribbon").textContent = recipe.title;
+        content.querySelector(".recipe__publisher").textContent = recipe.publisher;
         content.querySelector(".recipe__badge").hidden = !recipe.isUserRecipe;
-        content.querySelector(".recipe__time").textContent = `${recipe.cookingTime} min`;
+        content.querySelector(".recipe__time").textContent = recipe.cookingTime;
         this._renderServings(content, recipe);
 
         this.status.render();
@@ -116,8 +132,12 @@ class RecipeView extends View {
     }
 
     _renderServings(container, { servings, ingredients }) {
-        container.querySelector(".recipe__servings-count").textContent =
-            `${servings} ${servings === 1 ? "porción" : "porciones"}`;
+        const count = document.createElement("strong");
+        count.className = "recipe__servings-number";
+        count.textContent = servings;
+        container.querySelector(".recipe__servings-count").replaceChildren(
+            createIcon("users"), count, document.createTextNode(servings === 1 ? " porción" : " porciones"),
+        );
         container.querySelector('[data-change="-1"]').disabled = servings <= 1;
 
         const items = ingredients.map(({ quantity, unit, description }) => {
@@ -127,7 +147,7 @@ class RecipeView extends View {
             item.append(createIcon("check"), document.createTextNode(text));
             return item;
         });
-        container.querySelector(".recipe__ingredients").replaceChildren(...items);
+        container.querySelector(".recipe__ingredient-list").replaceChildren(...items);
     }
 
     revealOnMobile() {

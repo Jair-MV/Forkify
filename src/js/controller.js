@@ -46,6 +46,7 @@ async function controlSearch(value) {
         }
 
         searchStatusView.render();
+        searchView.clearSubmittedQuery(query);
         renderSearchPage();
     } catch {
         if (!signal.aborted) searchStatusView.renderError("No pudimos buscar recetas. Inténtalo de nuevo.");

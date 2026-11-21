@@ -11,6 +11,9 @@
 
         <meta name="theme-color" content="#f9f5f3" />
         <link rel="icon" href="./src/img/favicon.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" />
 
         <!-- Styles -->
         <link rel="stylesheet" href="css/base.css" />
@@ -23,107 +26,138 @@
     <body class="page">
         <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-        <header class="site-header">
-            <img src="./src/img/logo.png" alt="Forkify" width="145" />
-            <form class="search" role="search">
-                <input class="search__input" type="search" name="query" aria-label="Plato o ingrediente" placeholder="Plato o ingrediente" />
-                <button class="search__button" type="submit">
-                    <svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="./src/img/icons.svg#icon-search"></use>
-                    </svg>
-                    Buscar
-                </button>
-            </form>
-            <div class="site-header__actions">
-                <button class="site-header__add-recipe" type="button" aria-haspopup="dialog">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-edit"></use></svg>
-                    Nueva receta
-                </button>
-                <details class="bookmarks">
-                    <summary class="bookmarks__toggle">
-                        <span class="bookmarks__label">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-bookmark"></use></svg>
-                            Favoritos
-                        </span>
-                    </summary>
-                    <div class="bookmarks__panel">
-                        <p class="bookmarks__empty">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-smile"></use></svg>
-                            Todavía no has guardado recetas.
-                        </p>
-                        <ul class="bookmarks__list" aria-label="Recetas favoritas"></ul>
-                    </div>
-                </details>
-            </div>
-        </header>
-
-        <main id="contenido" class="recipe-layout" tabindex="-1">
-            <section class="search-results" aria-labelledby="results-heading">
-                <h2 id="results-heading" class="search-results__title">Resultados</h2>
-                <div class="search-results__status" role="status"></div>
-                <ul class="search-results__list"></ul>
-                <nav class="pagination" aria-label="Páginas de resultados" hidden>
-                    <button class="pagination__button pagination__button--previous" type="button">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-arrow-left"></use></svg>
-                        Anterior
+        <div class="app-shell">
+            <header class="site-header">
+                <img class="site-header__logo" src="./src/img/logo.png" alt="Forkify" width="145" />
+                <form class="search" role="search">
+                    <input class="search__input" type="search" name="query" aria-label="Plato o ingrediente" placeholder="Busca entre más de un millón de recetas..." />
+                    <button class="search__button" type="submit">
+                        <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="./src/img/icons.svg#icon-search"></use>
+                        </svg>
+                        Buscar
                     </button>
-                    <span class="pagination__label" role="status"></span>
-                    <button class="pagination__button pagination__button--next" type="button">
-                        Siguiente
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-arrow-right"></use></svg>
+                </form>
+                <div class="site-header__actions">
+                    <button class="site-header__add-recipe" type="button" aria-haspopup="dialog">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-edit"></use></svg>
+                        Nueva receta
                     </button>
-                </nav>
-            </section>
-            <section class="recipe" aria-label="Detalle de la receta">
-                <div class="recipe__status" role="status"></div>
-                <div class="recipe__content">
-                    <h1 class="recipe__title">¿Qué vas a cocinar?</h1>
-                    <p class="recipe__intro">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-smile"></use></svg>
-                        Busca un plato o un ingrediente y selecciona una receta para ver cómo prepararla.
-                    </p>
+                    <details class="bookmarks">
+                        <summary class="bookmarks__toggle">
+                            <span class="bookmarks__label">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-bookmark"></use></svg>
+                                Favoritos
+                            </span>
+                        </summary>
+                        <div class="bookmarks__panel">
+                            <p class="bookmarks__empty">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-smile"></use></svg>
+                                Todavía no has guardado recetas.
+                            </p>
+                            <ul class="bookmarks__list" aria-label="Recetas favoritas"></ul>
+                        </div>
+                    </details>
                 </div>
-            </section>
-        </main>
+            </header>
+
+            <main id="contenido" class="recipe-layout" tabindex="-1">
+                <section class="search-results" aria-labelledby="results-heading">
+                    <h2 id="results-heading" class="visually-hidden">Resultados</h2>
+                    <div class="search-results__status" role="status"></div>
+                    <ul class="search-results__list"></ul>
+                    <nav class="pagination" aria-label="Páginas de resultados" hidden>
+                        <button class="pagination__button pagination__button--previous" type="button" aria-label="Anterior">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-arrow-left"></use></svg>
+                            <span class="pagination__destination"></span>
+                        </button>
+                        <span class="pagination__label visually-hidden" role="status"></span>
+                        <button class="pagination__button pagination__button--next" type="button" aria-label="Siguiente">
+                            <span class="pagination__destination"></span>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-arrow-right"></use></svg>
+                        </button>
+                    </nav>
+                    <footer class="search-results__credit">
+                        © <a class="search-results__credit-link" href="https://jonas.io/">Jonas Schmedtmann</a>.
+                        Para aprendizaje o portafolio. No lo uses para enseñar ni lo presentes como propio.
+                    </footer>
+                </section>
+                <section class="recipe" aria-label="Detalle de la receta">
+                    <div class="recipe__status" role="status"></div>
+                    <div class="recipe__content">
+                        <h1 class="visually-hidden">¿Qué vas a cocinar?</h1>
+                        <p class="recipe__intro">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-smile"></use></svg>
+                            Busca un plato o un ingrediente y selecciona una receta para ver cómo prepararla.
+                        </p>
+                    </div>
+                </section>
+            </main>
+        </div>
 
         <dialog class="add-recipe" aria-labelledby="add-recipe-title">
-            <h2 class="add-recipe__title" id="add-recipe-title">Nueva receta</h2>
+            <h2 class="visually-hidden" id="add-recipe-title">Nueva receta</h2>
             <div class="add-recipe__status" role="status" tabindex="-1"></div>
 
             <form class="add-recipe__form" method="dialog">
                 <fieldset class="add-recipe__fields">
-                    <label class="add-recipe__field">
-                        Título
-                        <input class="add-recipe__input" name="title" required autofocus />
-                    </label>
-                    <label class="add-recipe__field">
-                        Autor
-                        <input class="add-recipe__input" name="publisher" required />
-                    </label>
-                    <label class="add-recipe__field add-recipe__field--wide">
-                        Enlace a las instrucciones
-                        <input class="add-recipe__input" name="sourceUrl" type="url" required />
-                    </label>
-                    <label class="add-recipe__field add-recipe__field--wide">
-                        Enlace a la imagen
-                        <input class="add-recipe__input" name="image" type="url" required />
-                    </label>
-                    <label class="add-recipe__field">
-                        Tiempo (minutos)
-                        <input class="add-recipe__input" name="cookingTime" type="number" min="1" step="1" required />
-                    </label>
-                    <label class="add-recipe__field">
-                        Porciones
-                        <input class="add-recipe__input" name="servings" type="number" min="1" step="1" required />
-                    </label>
-                    <label class="add-recipe__field add-recipe__field--wide">
-                        Ingredientes
-                        <textarea class="add-recipe__input" name="ingredients" rows="4" aria-describedby="ingredients-hint" required></textarea>
-                    </label>
-                    <p class="add-recipe__hint" id="ingredients-hint">
-                        Escribe un ingrediente por línea: cantidad, unidad, descripción. Por ejemplo:
-                        <code>0.5, taza, arroz</code> o <code>, , sal</code>. Usa punto para los decimales.
-                    </p>
+                    <div class="add-recipe__column" role="group" aria-labelledby="recipe-data-heading">
+                        <h3 class="add-recipe__heading" id="recipe-data-heading">Datos de la receta</h3>
+                        <label class="add-recipe__field">
+                            Título
+                            <input class="add-recipe__input" name="title" required autofocus />
+                        </label>
+                        <label class="add-recipe__field">
+                            URL
+                            <input class="add-recipe__input" name="sourceUrl" type="url" required />
+                        </label>
+                        <label class="add-recipe__field">
+                            Imagen
+                            <input class="add-recipe__input" name="image" type="url" required />
+                        </label>
+                        <label class="add-recipe__field">
+                            Autor
+                            <input class="add-recipe__input" name="publisher" required />
+                        </label>
+                        <label class="add-recipe__field">
+                            Tiempo <span class="visually-hidden">(minutos)</span>
+                            <input class="add-recipe__input" name="cookingTime" type="number" min="1" step="1" required />
+                        </label>
+                        <label class="add-recipe__field">
+                            Porciones
+                            <input class="add-recipe__input" name="servings" type="number" min="1" step="1" required />
+                        </label>
+                    </div>
+                    <div class="add-recipe__column" role="group" aria-labelledby="recipe-ingredients-heading">
+                        <h3 class="add-recipe__heading" id="recipe-ingredients-heading">Ingredientes</h3>
+                        <p class="visually-hidden" id="ingredients-hint">
+                            Escribe cantidad, unidad y descripción, separadas por comas. Ejemplos: 0.5, taza, arroz o , , sal.
+                        </p>
+                        <label class="add-recipe__field">
+                            Ingrediente 1
+                            <input class="add-recipe__input" name="ingredient-1" placeholder="Cantidad, unidad, descripción" aria-describedby="ingredients-hint" required />
+                        </label>
+                        <label class="add-recipe__field">
+                            Ingrediente 2
+                            <input class="add-recipe__input" name="ingredient-2" placeholder="Cantidad, unidad, descripción" />
+                        </label>
+                        <label class="add-recipe__field">
+                            Ingrediente 3
+                            <input class="add-recipe__input" name="ingredient-3" placeholder="Cantidad, unidad, descripción" />
+                        </label>
+                        <label class="add-recipe__field">
+                            Ingrediente 4
+                            <input class="add-recipe__input" name="ingredient-4" placeholder="Cantidad, unidad, descripción" />
+                        </label>
+                        <label class="add-recipe__field">
+                            Ingrediente 5
+                            <input class="add-recipe__input" name="ingredient-5" placeholder="Cantidad, unidad, descripción" />
+                        </label>
+                        <label class="add-recipe__field">
+                            Ingrediente 6
+                            <input class="add-recipe__input" name="ingredient-6" placeholder="Cantidad, unidad, descripción" />
+                        </label>
+                    </div>
                     <button class="add-recipe__button add-recipe__button--submit" type="submit">
                         <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-upload-cloud"></use></svg>
                         Guardar receta
@@ -131,7 +165,7 @@
                 </fieldset>
             </form>
 
-            <button class="add-recipe__button add-recipe__button--close" type="button">Cerrar</button>
+            <button class="add-recipe__button add-recipe__button--close" type="button" aria-label="Cerrar">×</button>
         </dialog>
     </body>
 </html>

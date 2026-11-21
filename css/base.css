@@ -7,16 +7,25 @@
 */
 
 :root {
-    --clr-base: 18 12% 28%;
+    --clr-base: 15 9% 34.9%;
 
-    --clr-primary: 11 56% 39%;
+    --clr-primary: 6.37 82.48% 73.14%;
+    --clr-accent-text: 5.88 44.35% 45.1%;
 
-    --clr-secondary: 41 91% 76%;
-    --clr-coral: 12 80% 74%;
-    --clr-panel: 20 30% 96%;
+    --clr-secondary: 43.16 93.44% 76.08%;
+    --clr-coral: 3.68 83.82% 73.33%;
+    --clr-panel: 20 33.33% 96.47%;
+    --clr-divider: 15 13.33% 94.12%;
+    --clr-soft: 15 15.38% 79.61%;
+    --clr-muted: 15 6.78% 53.73%;
+    --clr-badge: 22.5 14.81% 89.41%;
+    --gradient: linear-gradient(to right bottom, hsl(var(--clr-secondary)), hsl(var(--clr-coral)));
 
     --clr-neutral-min: 0 0% 0%;
     --clr-neutral-max: 0 0% 100%;
+    --clr-ui-accent: var(--clr-primary);
+    --clr-on-gradient: var(--clr-neutral-max);
+    --clr-placeholder: var(--clr-soft);
 
     --clr-success: ;
     --clr-warning: ;
@@ -24,10 +33,16 @@
 
     --fs-base: 1.6rem;
 
-    --ff-base: system-ui, sans-serif;
+    --ff-base: "Nunito Sans", system-ui, sans-serif;
     --ff-alt-alpha: ;
     --ff-alt-beta: ;
     --ff-icon: ;
+
+    @media (prefers-contrast: more) {
+        --clr-ui-accent: var(--clr-accent-text);
+        --clr-on-gradient: var(--clr-neutral-min);
+        --clr-placeholder: var(--clr-base);
+    }
 }
 
 *,
@@ -47,6 +62,10 @@
 html {
     font-size: 62.5%; /* 1rem = 10px */
     scroll-behavior: smooth;
+
+    @media (45rem <= width <= 61.25rem) {
+        font-size: 50%;
+    }
 
     @media (prefers-reduced-motion: reduce) {
         scroll-behavior: auto;
@@ -97,4 +116,6 @@ textarea {
 }
 
 :focus-visible {
+    outline: 2px solid hsl(var(--clr-accent-text));
+    outline-offset: 3px;
 }

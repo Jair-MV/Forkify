@@ -14,7 +14,9 @@ class AddRecipeView {
 
         opener.addEventListener("click", () => {
             this._form.hidden = false;
-            this._closeButton.textContent = "Cerrar";
+            dialog.classList.remove("add-recipe--complete");
+            this._closeButton.textContent = "×";
+            this._closeButton.setAttribute("aria-label", "Cerrar");
             this._status.render();
             dialog.showModal();
         });
@@ -27,7 +29,12 @@ class AddRecipeView {
         this._form.addEventListener("submit", (event) => {
             event.preventDefault();
             if (this._pending || this._form.hidden) return;
-            this._submit?.(Object.fromEntries(new FormData(this._form)));
+            const input = Object.fromEntries(new FormData(this._form));
+            const ingredients = Object.keys(input)
+                .filter((name) => name.startsWith("ingredient-"))
+                .map((name) => input[name])
+                .join("\n");
+            this._submit?.({ ...input, ingredients });
         });
     }
 
@@ -54,7 +61,9 @@ class AddRecipeView {
         this._form.reset();
         this._form.hidden = true;
         this._status.renderMessage(message);
+        this._dialog.classList.add("add-recipe--complete");
         this._closeButton.textContent = "Listo";
+        this._closeButton.removeAttribute("aria-label");
         this._closeButton.focus();
     }
 }

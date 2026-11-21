@@ -1,13 +1,20 @@
 class SearchView {
-    addHandlerSearch(handler) {
-        const form = document.querySelector(".search");
+    constructor(form) {
+        this._form = form;
+    }
 
-        form.addEventListener("submit", (event) => {
+    addHandlerSearch(handler) {
+        this._form.addEventListener("submit", (event) => {
             event.preventDefault();
-            const query = new FormData(form).get("query");
+            const query = new FormData(this._form).get("query");
             handler(query);
         });
     }
+
+    clearSubmittedQuery(query) {
+        const input = this._form.elements.namedItem("query");
+        if (input.value.trim() === query) input.value = "";
+    }
 }
 
-export default new SearchView();
+export default new SearchView(document.querySelector(".search"));
