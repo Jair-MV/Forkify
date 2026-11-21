@@ -1,3 +1,12 @@
+import { createIcon } from "./icons.js";
+
+const statusIcons = {
+    loading: "loader",
+    empty: "smile",
+    error: "alert-triangle",
+    message: "check",
+};
+
 export default class View {
     constructor(parentElement) {
         this._parentElement = parentElement;
@@ -26,7 +35,7 @@ export default class View {
     _renderStatus(type, message) {
         const status = document.createElement("p");
         status.classList.add("view-status", `view-status--${type}`);
-        status.textContent = message;
+        status.append(createIcon(statusIcons[type]), document.createTextNode(message));
         this.render(status);
     }
 }

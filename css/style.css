@@ -31,7 +31,7 @@
     align-items: center;
     gap: clamp(1.6rem, 3vw, 4rem);
 
-    padding: 2.4rem 4rem;
+    padding: 2.4rem clamp(2rem, 4vw, 4rem);
 
     background: hsl(var(--clr-panel));
     border-radius: 1rem 1rem 0 0;
@@ -81,6 +81,15 @@
     border: 0;
     border-radius: inherit;
     cursor: pointer;
+}
+
+.icon {
+    flex: none;
+
+    width: 2rem;
+    height: 2rem;
+
+    fill: currentColor;
 }
 
 .site-header__actions {
@@ -182,6 +191,11 @@
 .recipe__bookmark-button,
 .site-header__add-recipe,
 .add-recipe__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+
     padding: 0.6rem 1rem;
 
     font-weight: 600;
@@ -236,6 +250,29 @@
 }
 
 .recipe-preview__publisher {
+    font-size: 1.3rem;
+}
+
+.recipe-preview__badge:not([hidden]),
+.recipe__badge:not([hidden]),
+.bookmarks__label,
+.bookmarks__empty:not([hidden]),
+.recipe__intro,
+.recipe__meta,
+.recipe__ingredient,
+.view-status {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.recipe-preview__badge,
+.recipe__badge,
+.recipe__ingredient .icon {
+    color: hsl(var(--clr-primary));
+}
+
+.recipe-preview__badge {
     font-size: 1.3rem;
 }
 
@@ -313,14 +350,12 @@
 .recipe__ingredients {
     display: grid;
     gap: 0.4rem;
-
-    padding-left: 2rem;
-
-    list-style: disc;
 }
 
 .recipe__directions:not([hidden]) {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
 
     margin-top: 2.4rem;
 
@@ -332,6 +367,18 @@
 
 .view-status--error {
     color: hsl(var(--clr-primary));
+}
+
+.view-status--loading .icon {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: icon-spin 1s linear infinite;
+    }
+}
+
+@keyframes icon-spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .add-recipe {

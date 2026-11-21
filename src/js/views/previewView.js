@@ -1,4 +1,5 @@
 import { safeHttpUrl } from "../helpers.js";
+import { iconMarkup } from "./icons.js";
 
 const preview = document.createElement("template");
 preview.innerHTML = `
@@ -8,6 +9,7 @@ preview.innerHTML = `
             <span class="recipe-preview__body">
                 <span class="recipe-preview__title"></span>
                 <span class="recipe-preview__publisher"></span>
+                <span class="recipe-preview__badge" hidden>${iconMarkup("user")} Propia</span>
             </span>
         </a>
     </li>
@@ -24,6 +26,7 @@ class PreviewView {
         if (src) image.src = src;
         item.querySelector(".recipe-preview__title").textContent = recipe.title;
         item.querySelector(".recipe-preview__publisher").textContent = recipe.publisher;
+        item.querySelector(".recipe-preview__badge").hidden = !recipe.isUserRecipe;
 
         return item;
     }

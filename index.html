@@ -28,18 +28,29 @@
             <form class="search" role="search">
                 <input class="search__input" type="search" name="query" aria-label="Plato o ingrediente" placeholder="Plato o ingrediente" />
                 <button class="search__button" type="submit">
-                    <svg width="20" height="20" aria-hidden="true">
+                    <svg class="icon" aria-hidden="true" focusable="false">
                         <use href="./src/img/icons.svg#icon-search"></use>
                     </svg>
                     Buscar
                 </button>
             </form>
             <div class="site-header__actions">
-                <button class="site-header__add-recipe" type="button" aria-haspopup="dialog">Nueva receta</button>
+                <button class="site-header__add-recipe" type="button" aria-haspopup="dialog">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-edit"></use></svg>
+                    Nueva receta
+                </button>
                 <details class="bookmarks">
-                    <summary class="bookmarks__toggle">Favoritos</summary>
+                    <summary class="bookmarks__toggle">
+                        <span class="bookmarks__label">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-bookmark"></use></svg>
+                            Favoritos
+                        </span>
+                    </summary>
                     <div class="bookmarks__panel">
-                        <p class="bookmarks__empty">Todavía no has guardado recetas.</p>
+                        <p class="bookmarks__empty">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-smile"></use></svg>
+                            Todavía no has guardado recetas.
+                        </p>
                         <ul class="bookmarks__list" aria-label="Recetas favoritas"></ul>
                     </div>
                 </details>
@@ -52,16 +63,25 @@
                 <div class="search-results__status" role="status"></div>
                 <ul class="search-results__list"></ul>
                 <nav class="pagination" aria-label="Páginas de resultados" hidden>
-                    <button class="pagination__button pagination__button--previous" type="button">Anterior</button>
+                    <button class="pagination__button pagination__button--previous" type="button">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-arrow-left"></use></svg>
+                        Anterior
+                    </button>
                     <span class="pagination__label" role="status"></span>
-                    <button class="pagination__button pagination__button--next" type="button">Siguiente</button>
+                    <button class="pagination__button pagination__button--next" type="button">
+                        Siguiente
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-arrow-right"></use></svg>
+                    </button>
                 </nav>
             </section>
             <section class="recipe" aria-label="Detalle de la receta">
                 <div class="recipe__status" role="status"></div>
                 <div class="recipe__content">
                     <h1 class="recipe__title">¿Qué vas a cocinar?</h1>
-                    <p class="recipe__intro">Busca un plato o un ingrediente y selecciona una receta para ver cómo prepararla.</p>
+                    <p class="recipe__intro">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-smile"></use></svg>
+                        Busca un plato o un ingrediente y selecciona una receta para ver cómo prepararla.
+                    </p>
                 </div>
             </section>
         </main>
@@ -104,7 +124,10 @@
                         Escribe un ingrediente por línea: cantidad, unidad, descripción. Por ejemplo:
                         <code>0.5, taza, arroz</code> o <code>, , sal</code>. Usa punto para los decimales.
                     </p>
-                    <button class="add-recipe__button add-recipe__button--submit" type="submit">Guardar receta</button>
+                    <button class="add-recipe__button add-recipe__button--submit" type="submit">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="./src/img/icons.svg#icon-upload-cloud"></use></svg>
+                        Guardar receta
+                    </button>
                 </fieldset>
             </form>
 
