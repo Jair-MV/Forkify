@@ -9,39 +9,39 @@ detail.innerHTML = `
         <h1 class="recipe__title"><span class="recipe__title-ribbon"></span></h1>
     </figure>
     <div class="recipe__details">
-        <p class="recipe__meta">${iconMarkup("clock")} <span class="recipe__time"></span> minutos</p>
-        <div class="recipe__servings" role="group" aria-label="Ajustar porciones">
+        <p class="recipe__meta">${iconMarkup("clock")} <span class="recipe__time"></span> minutes</p>
+        <div class="recipe__servings" role="group" aria-label="Adjust servings">
             <span class="recipe__servings-count" role="status"></span>
             <div class="recipe__servings-controls">
-                <button class="recipe__servings-button" type="button" data-change="-1" aria-label="Reducir porciones">${iconMarkup("minus-circle")}</button>
-                <button class="recipe__servings-button" type="button" data-change="1" aria-label="Aumentar porciones">${iconMarkup("plus-circle")}</button>
+                <button class="recipe__servings-button" type="button" data-change="-1" aria-label="Decrease servings">${iconMarkup("minus-circle")}</button>
+                <button class="recipe__servings-button" type="button" data-change="1" aria-label="Increase servings">${iconMarkup("plus-circle")}</button>
             </div>
         </div>
         <div class="recipe__actions">
-            <p class="recipe__badge" hidden>${iconMarkup("user")} <span class="visually-hidden">Receta propia</span></p>
-            <button class="recipe__bookmark-button" type="button" aria-label="Guardar en favoritos" aria-pressed="false">
+            <p class="recipe__badge" hidden>${iconMarkup("user")} <span class="visually-hidden">Your recipe</span></p>
+            <button class="recipe__bookmark-button" type="button" aria-label="Bookmark recipe" aria-pressed="false">
                 ${iconMarkup("bookmark")}
             </button>
         </div>
     </div>
     <section class="recipe__ingredients">
-        <h2 class="recipe__heading">Ingredientes</h2>
+        <h2 class="recipe__heading">Recipe ingredients</h2>
         <ul class="recipe__ingredient-list"></ul>
     </section>
     <section class="recipe__directions">
-        <h2 class="recipe__heading">Cómo prepararla</h2>
+        <h2 class="recipe__heading">How to cook it</h2>
         <p class="recipe__directions-text">
-            Esta receta fue creada por <strong class="recipe__publisher"></strong>.
-            Consulta las instrucciones en su sitio web.
+            This recipe was created by <strong class="recipe__publisher"></strong>.
+            Check out the directions on their website.
         </p>
         <a class="recipe__source-link" target="_blank" rel="noopener noreferrer" hidden>
-            Instrucciones ${iconMarkup("arrow-right")}
-            <span class="visually-hidden">(abre en otra pestaña)</span>
+            Directions ${iconMarkup("arrow-right")}
+            <span class="visually-hidden">(opens in a new tab)</span>
         </a>
     </section>
 `;
 
-const quantityFormat = new Intl.NumberFormat("es", { maximumFractionDigits: 3 });
+const quantityFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 3 });
 const commonDenominators = [2, 3, 4, 5, 6, 8, 10, 12, 16];
 
 function formatQuantity(quantity) {
@@ -136,7 +136,7 @@ class RecipeView extends View {
         count.className = "recipe__servings-number";
         count.textContent = servings;
         container.querySelector(".recipe__servings-count").replaceChildren(
-            createIcon("users"), count, document.createTextNode(servings === 1 ? " porción" : " porciones"),
+            createIcon("users"), count, document.createTextNode(servings === 1 ? " serving" : " servings"),
         );
         container.querySelector('[data-change="-1"]').disabled = servings <= 1;
 

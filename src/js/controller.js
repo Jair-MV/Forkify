@@ -27,21 +27,21 @@ async function controlSearch(value) {
     activeSearch?.abort();
 
     if (!query) {
-        searchStatusView.renderEmpty("Escribe un plato o ingrediente para buscar.");
+        searchStatusView.renderEmpty("Enter a dish or ingredient to search.");
         return;
     }
 
     const { signal } = (activeSearch = new AbortController());
     resultsView.renderResults([]);
     paginationView.hide();
-    searchStatusView.renderLoading("Buscando recetas…");
+    searchStatusView.renderLoading("Searching for recipes…");
 
     try {
         const results = await model.loadSearchResults(query, signal);
         if (signal.aborted) return;
 
         if (!results.length) {
-            searchStatusView.renderEmpty("No encontramos recetas para esta búsqueda.");
+            searchStatusView.renderEmpty("No recipes found. Try a different search.");
             return;
         }
 
@@ -49,7 +49,7 @@ async function controlSearch(value) {
         searchView.clearSubmittedQuery(query);
         renderSearchPage();
     } catch {
-        if (!signal.aborted) searchStatusView.renderError("No pudimos buscar recetas. Inténtalo de nuevo.");
+        if (!signal.aborted) searchStatusView.renderError("Couldn't search for recipes. Please try again.");
     }
 }
 
@@ -78,7 +78,7 @@ async function controlRecipe(fromNavigation) {
 
     const { signal } = (activeRecipe = new AbortController());
     recipeView.render();
-    recipeView.status.renderLoading("Cargando receta…");
+    recipeView.status.renderLoading("Loading recipe…");
     if (fromNavigation) recipeView.revealOnMobile();
 
     try {
@@ -86,7 +86,7 @@ async function controlRecipe(fromNavigation) {
         if (!signal.aborted) recipeView.renderRecipe(recipe);
     } catch {
         if (!signal.aborted) {
-            recipeView.status.renderError("No pudimos abrir esta receta. Elige otra o recarga la página.");
+            recipeView.status.renderError("Couldn't open this recipe. Choose another one or reload the page.");
         }
     }
 }
@@ -115,7 +115,7 @@ function controlBookmark() {
     renderBookmarks();
 
     if (persisted) recipeView.status.render();
-    else recipeView.status.renderError("El cambio se aplicó, pero no se pudo guardar en el navegador.");
+    else recipeView.status.renderError("Your bookmark changed, but it couldn't be saved in this browser.");
 }
 
 async function controlAddRecipe(input) {
@@ -127,7 +127,7 @@ async function controlAddRecipe(input) {
     } catch (error) {
         const message = error instanceof model.RecipeFormError
             ? error.message
-            : "No pudimos guardar la receta. Comprueba la conexión y la clave de la API e inténtalo de nuevo.";
+            : "Couldn't save the recipe. Check your connection and API key, then try again.";
         addRecipeView.renderError(message);
         return;
     } finally {
@@ -145,8 +145,8 @@ async function controlAddRecipe(input) {
     renderBookmarks();
 
     addRecipeView.renderSuccess(persisted
-        ? "Receta creada y guardada en favoritos."
-        : "Receta creada, pero no se pudo guardar el favorito en este navegador.");
+        ? "Recipe created and bookmarked."
+        : "Recipe created, but the bookmark couldn't be saved in this browser.");
 }
 
 function init() {

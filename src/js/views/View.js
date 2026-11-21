@@ -16,7 +16,7 @@ export default class View {
         this._parentElement.replaceChildren(...content);
     }
 
-    renderLoading(message = "Cargando…") {
+    renderLoading(message = "Loading…") {
         this._renderStatus("loading", message);
     }
 

@@ -27,9 +27,9 @@ class PaginationView {
         this._next.hidden = page === totalPages;
         this._previous.disabled = page === 1;
         this._next.disabled = page === totalPages;
-        this._previous.querySelector(".pagination__destination").textContent = `Página ${page - 1}`;
-        this._next.querySelector(".pagination__destination").textContent = `Página ${page + 1}`;
-        this._label.textContent = `Página ${page} de ${totalPages}`;
+        this._previous.querySelector(".pagination__destination").textContent = `Page ${page - 1}`;
+        this._next.querySelector(".pagination__destination").textContent = `Page ${page + 1}`;
+        this._label.textContent = `Page ${page} of ${totalPages}`;
 
         if (this._previous.hidden && focus === this._previous) this._next.focus();
         if (this._next.hidden && focus === this._next) this._previous.focus();

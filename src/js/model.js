@@ -161,18 +161,18 @@ export class RecipeFormError extends Error {}
 export function parseRecipeInput(input) {
     const title = input.title?.trim();
     const publisher = input.publisher?.trim();
-    if (!title || !publisher) throw new RecipeFormError("Escribe el título y el autor.");
+    if (!title || !publisher) throw new RecipeFormError("Enter a title and publisher.");
 
     const sourceUrl = safeHttpUrl(input.sourceUrl?.trim());
     const imageUrl = safeHttpUrl(input.image?.trim());
     if (!sourceUrl || !imageUrl) {
-        throw new RecipeFormError("Los enlaces a las instrucciones y a la imagen deben usar HTTP o HTTPS.");
+        throw new RecipeFormError("The recipe and image URLs must use HTTP or HTTPS.");
     }
 
     const cookingTime = Number(input.cookingTime);
     const servings = Number(input.servings);
     if ([cookingTime, servings].some((value) => !Number.isSafeInteger(value) || value < 1)) {
-        throw new RecipeFormError("El tiempo y las porciones deben ser números enteros mayores que cero.");
+        throw new RecipeFormError("Prep time and servings must be positive whole numbers.");
     }
 
     const ingredients = [];
@@ -182,16 +182,16 @@ export function parseRecipeInput(input) {
         const parts = line.split(",").map((part) => part.trim());
         const [amount, unit, description] = parts;
         if (parts.length !== 3 || !description) {
-            throw new RecipeFormError(`En la línea ${index + 1}, usa el formato: cantidad, unidad, descripción.`);
+            throw new RecipeFormError(`Ingredient ${index + 1} must use this format: quantity, unit, description.`);
         }
 
         const quantity = amount === "" ? null : Number(amount);
         if (amount !== "" && (!/^(?:\d+\.?\d*|\.\d+)$/.test(amount) || !Number.isFinite(quantity))) {
-            throw new RecipeFormError(`La cantidad de la línea ${index + 1} debe ser un número o quedar vacía.`);
+            throw new RecipeFormError(`Enter a number for the quantity of ingredient ${index + 1}, or leave it blank.`);
         }
         ingredients.push({ quantity, unit, description });
     }
-    if (!ingredients.length) throw new RecipeFormError("Añade al menos un ingrediente.");
+    if (!ingredients.length) throw new RecipeFormError("Add at least one ingredient.");
 
     return {
         title,
@@ -206,7 +206,7 @@ export function parseRecipeInput(input) {
 
 export async function uploadRecipe(payload) {
     if (!API_KEY) {
-        throw new RecipeFormError("Configura FORKIFY_API_KEY en .env.local y reinicia Parcel antes de publicar.");
+        throw new RecipeFormError("Set FORKIFY_API_KEY in .env.local and restart Parcel before uploading.");
     }
 
     const { data } = await requestJSON(createRecipeUrl(), { body: payload });

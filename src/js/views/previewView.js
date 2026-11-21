@@ -11,7 +11,7 @@ preview.innerHTML = `
             <span class="recipe-preview__body">
                 <span class="recipe-preview__title"></span>
                 <span class="recipe-preview__publisher"></span>
-                <span class="recipe-preview__badge" hidden>${iconMarkup("user")} <span class="visually-hidden">Receta propia</span></span>
+                <span class="recipe-preview__badge" hidden>${iconMarkup("user")} <span class="visually-hidden">Your recipe</span></span>
             </span>
         </a>
     </li>

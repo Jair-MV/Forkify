@@ -16,7 +16,7 @@ class AddRecipeView {
             this._form.hidden = false;
             dialog.classList.remove("add-recipe--complete");
             this._closeButton.textContent = "×";
-            this._closeButton.setAttribute("aria-label", "Cerrar");
+            this._closeButton.setAttribute("aria-label", "Close");
             this._status.render();
             dialog.showModal();
         });
@@ -48,7 +48,7 @@ class AddRecipeView {
         this._closeButton.disabled = pending;
         if (!pending) return;
 
-        this._status.renderLoading("Guardando receta…");
+        this._status.renderLoading("Uploading recipe…");
         this._statusElement.focus();
     }
 
@@ -62,7 +62,7 @@ class AddRecipeView {
         this._form.hidden = true;
         this._status.renderMessage(message);
         this._dialog.classList.add("add-recipe--complete");
-        this._closeButton.textContent = "Listo";
+        this._closeButton.textContent = "Done";
         this._closeButton.removeAttribute("aria-label");
         this._closeButton.focus();
     }
