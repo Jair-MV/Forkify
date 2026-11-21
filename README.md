@@ -1,66 +1,66 @@
 # Forkify
 
-Buscador de recetas que reproduce la interfaz de Forkify, con JavaScript modular, CSS con BEM y Parcel. La aplicación está en inglés y se adapta a móvil y escritorio.
+A responsive recipe finder that recreates the original Forkify interface using JavaScript modules, BEM-style CSS, and Parcel.
 
-![Forkify en escritorio: resultados de búsqueda a la izquierda y detalle de una receta a la derecha](./forkify-screenshot.png)
+![Forkify on desktop, with search results on the left and recipe details on the right](./forkify-screenshot.png)
 
-## Funcionalidades
+## Features
 
-- Buscar recetas por plato o ingrediente y paginar los resultados sin volver a consultar la API.
-- Abrir recetas mediante su `#id` en la URL, también al recargar o compartir un enlace.
-- Ajustar las porciones y recalcular las cantidades de los ingredientes.
-- Guardar favoritos en `localStorage` para recuperarlos en el mismo navegador.
-- Crear recetas con el formulario **Add recipe** y añadirlas automáticamente a **Bookmarks**.
+- Search by dish or ingredient and page through results without making additional API requests.
+- Open a recipe by its `#id` in the URL so links work after a reload or when shared.
+- Adjust servings and recalculate ingredient quantities.
+- Save bookmarks in `localStorage` so they persist in the same browser.
+- Create recipes with the **Add recipe** form and automatically add them to **Bookmarks**.
 
-## Ejecutar en local
+## Run locally
 
-Con Node.js 22 o superior:
+With Node.js 22 or later:
 
 ```sh
 npm ci
 npm start
 ```
 
-Abre la URL que imprime Parcel (normalmente `http://localhost:1234`).
+Open the URL printed by Parcel (usually `http://localhost:1234`).
 
-### Clave de la API
+### API key
 
-Las recetas públicas no requieren clave. Para crear recetas y volver a consultar las asociadas a tu clave, solicita una en la [API de Forkify](https://forkify-api.jonas.io/) y añade un archivo `.env.local` en la raíz:
+Public recipes do not require an API key. To create recipes and retrieve the ones associated with your key, request one from the [Forkify API](https://forkify-api.jonas.io/) and create a `.env.local` file in the project root:
 
 ```dotenv
-FORKIFY_API_KEY=tu_clave
+FORKIFY_API_KEY=your_api_key
 ```
 
-Reinicia Parcel después de cambiar el archivo. Git ignora `.env.local`, pero Parcel incluye la clave en el JavaScript del navegador. Si necesitas mantenerla privada en un despliegue, guárdala en un backend que haga las peticiones a Forkify.
+Restart Parcel after changing this file. Git ignores `.env.local`, but Parcel bundles the key into the JavaScript served to the browser. If the key needs to stay private in a deployment, keep it on a backend that makes the requests to Forkify.
 
-## Arquitectura MVC
+## MVC architecture
 
-| Módulo | Responsabilidad |
+| Module | Responsibility |
 | --- | --- |
-| [`model.js`](./src/js/model.js) | Mantiene el estado de la receta activa, la búsqueda y los favoritos. Consulta la API, normaliza sus respuestas y guarda los favoritos. |
-| [`controller.js`](./src/js/controller.js) | Registra los eventos de las vistas y coordina la navegación, las operaciones del modelo y el renderizado. |
-| [`views/`](./src/js/views/) | Actualiza el DOM y comunica las acciones del usuario al controlador. `View.js` comparte los estados de carga, vacío y error. |
-| [`config.js`](./src/js/config.js) y [`helpers.js`](./src/js/helpers.js) | Definen la configuración de la API y centralizan las peticiones JSON y sus tiempos de espera. |
+| [`model.js`](./src/js/model.js) | Holds the active recipe, search state, and bookmarks. Calls the API, normalizes responses, and saves bookmarks. |
+| [`controller.js`](./src/js/controller.js) | Registers view event handlers and coordinates navigation, model operations, and rendering. |
+| [`views/`](./src/js/views/) | Updates the DOM and passes user actions to the controller. `View.js` provides shared loading, empty, and error states. |
+| [`config.js`](./src/js/config.js) and [`helpers.js`](./src/js/helpers.js) | Define API settings and centralize JSON requests and timeouts. |
 
-Al seleccionar un resultado, el `#id` cambia. `recipeView.js` escucha `hashchange` y llama al controlador. El controlador le pide al modelo que cargue la receta y, cuando recibe los datos, se los pasa a la vista para mostrarla.
+Selecting a result changes the `#id` in the URL. `recipeView.js` listens for `hashchange` and calls the controller, which asks the model to load the recipe. Once the data is available, the controller passes it back to the view for rendering.
 
-![Diagrama MVC de referencia del curso: la carga de una receta pasa por el controlador, el modelo y la vista](./forkify-architecture-recipe-loading.png)
+![Course MVC diagram showing how the controller, model, and view work together to load a recipe](./forkify-architecture-recipe-loading.png)
 
-### Flujo de la aplicación
+### Application flow
 
-![Diagrama de flujo del curso: búsqueda, paginación, selección, porciones, favoritos y creación de recetas](./forkify-flowchart-part.png)
+![Course flowchart covering search, pagination, recipe selection, serving adjustments, bookmarks, and recipe creation](./forkify-flowchart-part.png)
 
-## Pruebas y compilación
+## Testing and building
 
 ```sh
 npm test
 npm run build
 ```
 
-Las pruebas de [`test/`](./test/) usan `node:test` y cubren el estado inicial, la normalización de recetas, las peticiones GET y POST, los errores HTTP y la cancelación por tiempo de espera. No necesitan una clave ni hacen peticiones a la API real.
+The tests in [`test/`](./test/) use `node:test` and cover the initial state, recipe normalization, GET and POST requests, HTTP errors, and request cancellation on timeout. They do not require an API key or call the live API.
 
-Para revisar la compilación en el navegador, sirve `dist/` con `python3 -m http.server 8000 --directory dist` y abre `http://localhost:8000`. Busca `pizza`, cambia de página, abre una receta, ajusta sus porciones y guárdala. Al recargar, deben recuperarse tanto el detalle como el favorito. **Upload** sí publica en la API real si tienes una clave configurada.
+To check the production build in a browser, serve `dist/` with `python3 -m http.server 8000 --directory dist` and open `http://localhost:8000`. Search for `pizza`, change pages, open a recipe, adjust its servings, and bookmark it. After reloading, both the recipe details and the bookmark should still be there. If you have an API key configured, clicking **Upload** publishes the recipe to the live API.
 
-## Créditos
+## Credits
 
-Forkify, el diseño original y los diagramas de referencia son del curso *The Complete JavaScript Course* de [Jonas Schmedtmann](https://jonas.io/).
+Forkify, the original design, and the reference diagrams are from [Jonas Schmedtmann](https://jonas.io/)'s *The Complete JavaScript Course*.
