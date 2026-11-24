@@ -4,6 +4,8 @@ A responsive recipe finder that recreates the original Forkify interface using J
 
 ![Forkify on desktop, with search results on the left and recipe details on the right](./docs/images/forkify-screenshot.png)
 
+[View live site](https://forkify-jmv-dev.netlify.app/)
+
 ## Features
 
 - Search by dish or ingredient and page through results without making additional API requests.
